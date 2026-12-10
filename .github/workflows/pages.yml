@@ -1,0 +1,45 @@
+name: Pages
+
+# Publishes the showcase to https://nishantmajhi.github.io/games/, the
+# project site of the `games` repository.
+# Needs Settings > Pages > Source set to "GitHub Actions" once.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test
+      # No build step: the site is the files as they are. Copy only what the
+      # page serves, so the README, notes, licence and tests are not published.
+      - name: Stage the site
+        run: |
+          mkdir _site
+          cp -r index.html favicon.ico .nojekyll robots.txt sitemap.xml assets js _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
