@@ -1,7 +1,7 @@
-# games
+# Games
 
-The showcase page for my browser games, published as the GitHub Pages project
-site of the `games` repository at <https://nishantmajhi.github.io/games/>.
+My browser games and their showcase page, published as the GitHub Pages
+project site of the `Games` repository at <https://nishantmajhi.github.io/Games/>.
 
 It is one static page with no build step. For each game it has gameplay
 screenshots in a clickable gallery, a short description, a feature list, a
@@ -9,15 +9,16 @@ controls table, a Play button and a link to the source:
 
 | Game | What it is | Play | Source |
 | --- | --- | --- | --- |
-| Hostile Horizon | Side-scrolling aerial combat: 8 theatres, 6 aircraft, 7 bosses (Three.js PWA) | [/Hostile-Horizon/](https://nishantmajhi.github.io/Hostile-Horizon/) | [repo](https://github.com/nishantmajhi/Hostile-Horizon) |
-| Tunnel Arcade | Endless 3D tunnel flyer with slow-motion pickups and tilt steering (WebGL 2 PWA) | [/Tunnel-Arcade/](https://nishantmajhi.github.io/Tunnel-Arcade/) | [repo](https://github.com/nishantmajhi/Tunnel-Arcade) |
-| Torrondola | Pixel-art tower stacker with a swinging crane and blessing cards (canvas 2D PWA) | [/torrondola/](https://nishantmajhi.github.io/torrondola/) | [repo](https://github.com/nishantmajhi/torrondola) |
+| Hostile Horizon | Side-scrolling aerial combat: 8 theatres, 6 aircraft, 7 bosses (Three.js PWA) | [/Hostile-Horizon/](https://nishantmajhi.github.io/Games/Hostile-Horizon/) | [repo](https://github.com/nishantmajhi/Games/tree/main/Hostile-Horizon) |
+| Tunnel Arcade | Endless 3D tunnel flyer with slow-motion pickups and tilt steering (WebGL 2 PWA) | [/Tunnel-Arcade/](https://nishantmajhi.github.io/Games/Tunnel-Arcade/) | [repo](https://github.com/nishantmajhi/Games/tree/main/Tunnel-Arcade) |
+| Torrondola | Pixel-art tower stacker with a swinging crane and blessing cards (canvas 2D PWA) | [/torrondola/](https://nishantmajhi.github.io/Games/torrondola/) | [repo](https://github.com/nishantmajhi/Games/tree/main/torrondola) |
 
-Each game is its own repository, published as a GitHub Pages project site on
-the same domain, so its address is the repository name as a path. That path
-is case-sensitive.
+Each game is a folder of this repository (`Hostile-Horizon/`, `Tunnel-Arcade/`,
+`torrondola/`), published under this site's address, and the page links to it
+by a relative path. Until 2026-12-12 each was a repository of its own. The
+folder names are case-sensitive in the address.
 
-The page is served under `/games/`, not at the domain root, so every path in
+The page is served under `/Games/`, not at the domain root, so every path in
 it is relative (`assets/...`, `js/...`). A root-relative `/assets/...` would
 point at the domain root and miss.
 
@@ -25,8 +26,9 @@ point at the domain root and miss.
 
 - Any static file server to view it locally, or just a browser: opening
   `index.html` from disk works too.
-- [Node.js](https://nodejs.org/) 22 or later to run the tests. There are no
-  packages to install.
+- [Node.js](https://nodejs.org/) 22 or later to run the tests. The page's tests
+  need no packages; Hostile Horizon and Tunnel Arcade need `npm ci` in their
+  folders (each game folder has its own README).
 
 ## Running it locally
 
@@ -42,17 +44,17 @@ to system fonts.
 ## Tests
 
 ```sh
-node --test
+node --test "tests/*.test.mjs"
 ```
 
 The suite reads the page's HTML and the image files directly and checks that:
 
 - every link, image and `srcset` entry points at a file that exists, and the
   paths are relative, so that resolved against
-  `https://nishantmajhi.github.io/games/` each lands on a published file under
-  `/games/`;
-- each game's Play and Source buttons point at its project site and
-  repository;
+  `https://nishantmajhi.github.io/Games/` each lands on a published file under
+  `/Games/`;
+- each game's Play button points at its folder, and its Source button at that
+  folder in this repository;
 - every `<img>` declares its file's real width and height, each screenshot has
   its thumbnail and is used, and the Open Graph image is 1200x630 and under
   300 KB;
@@ -72,7 +74,10 @@ favicon.ico            site favicon (bowling, 16/32/48/64 px)
 assets/bowling.svg, assets/bowling-32.png
                        the same icon as SVG and as a 32x32 PNG
 assets/hostile-horizon.svg, assets/tunnel-arcade.svg, assets/torrondola.png
-                       app icons, copied from each game's repository
+                       app icons, copied from each game's folder
+Hostile-Horizon/       the game (Vite; built into /Games/Hostile-Horizon/)
+Tunnel-Arcade/         the game (Vite, relative base)
+torrondola/            the game (plain files, no build)
 assets/shots/          gameplay screenshots (WebP)
 assets/og-image.jpg    1200x630 link preview for social media and chat apps
 robots.txt, sitemap.xml
@@ -97,10 +102,12 @@ The tests fail if a file is missing, the wrong size, or not used.
 ## Publishing
 
 `.github/workflows/pages.yml` publishes the site on every push to `main`. It
-runs the tests, copies only the files the page serves into `_site` (not the
-README, notes, licence or tests) and deploys that. Set it up once under
-**Settings > Pages > Build and deployment > Source: GitHub Actions**.
-`.github/workflows/ci.yml` runs the tests on every other push and pull request.
+runs every suite (the page's and each game's), builds Hostile Horizon and
+Tunnel Arcade, copies only the files the page and the games serve into
+`_site` (not the READMEs, notes, licences or tests) and deploys that. Set it
+up once under **Settings > Pages > Build and deployment > Source: GitHub
+Actions**. `.github/workflows/ci.yml` runs every suite on every push and pull
+request.
 
 ### robots.txt and the sitemap
 
@@ -109,18 +116,10 @@ Crawlers read `robots.txt` only at the root of a host. For
 repository, so this project site's own `robots.txt` is never read. It is kept,
 blocks nothing and names the sitemap. The domain's root `robots.txt` is the
 one that disallows `/secret-prompts/` (a private site on the same domain) and
-announces `https://nishantmajhi.github.io/games/sitemap.xml`, so
+announces `https://nishantmajhi.github.io/Games/sitemap.xml`, so
 `sitemap.xml` stays at this site's root and is published by `pages.yml`.
 
-`sitemap.xml` lists this page only. A sitemap may list only URLs under the
-path it is served from, so it cannot list the games; each game has its own
-sitemap, which the root `robots.txt` also names.
-
-### The Play buttons
-
-They work once each game's repository is published. Each game has its own
-Pages workflow: set **Settings > Pages > Source: GitHub Actions** in that
-repository and push to `main`.
+`sitemap.xml` lists this page and the three games, which are served under it.
 
 ## Credits
 

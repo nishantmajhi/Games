@@ -85,11 +85,10 @@ test('the hero has one Play button per game, in page order, matching the article
   assert.deepEqual(articleOrder, GAMES.map((g) => g.id));
 });
 
-test('external demo and repository URLs are well formed', () => {
+test('each game is a folder here, linked relatively, with its source in the Games repository', () => {
   for (const g of GAMES) {
-    assert.match(g.demo, /^https:\/\/nishantmajhi\.github\.io\/[A-Za-z0-9_.-]+\/$/);
-    assert.match(g.source, /^https:\/\/github\.com\/nishantmajhi\/[A-Za-z0-9_.-]+$/);
-    assert.equal(new URL(g.demo).pathname.slice(1, -1), new URL(g.source).pathname.split('/')[2],
-      'the demo path is the repository name');
+    assert.match(g.demo, /^[A-Za-z0-9_.-]+\/$/);
+    assert.ok(existsSync(path.join(ROOT, g.folder, 'index.html')), `${g.folder}/index.html exists`);
+    assert.equal(g.source, `https://github.com/nishantmajhi/Games/tree/main/${g.folder}`);
   }
 });

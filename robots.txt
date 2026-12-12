@@ -1,9 +1,10 @@
-# This showcase is the project site of the `games` repository, served under
-# /games/. Crawlers read robots.txt only at the root of a host, so they never
-# read this file. The domain's root robots.txt, in the nishantmajhi.github.io
-# repository, disallows /secret-prompts/ and names this site's sitemap.
+# This site is the project site of the `Games` repository, served under
+# /Games/, with the three games in its subfolders. Crawlers read robots.txt
+# only at the root of a host, so they never read this file. The domain's root
+# robots.txt, in the nishantmajhi.github.io repository, disallows
+# /secret-prompts/ and names this site's sitemap.
 
 User-agent: *
 Allow: /
 
-Sitemap: https://nishantmajhi.github.io/games/sitemap.xml
+Sitemap: https://nishantmajhi.github.io/Games/sitemap.xml

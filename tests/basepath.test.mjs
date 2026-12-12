@@ -1,8 +1,8 @@
-// The showcase is served from https://nishantmajhi.github.io/games/, not from
+// The showcase is served from https://nishantmajhi.github.io/Games/, not from
 // the domain root. A root-relative path such as /assets/x.png would resolve
 // to the domain root and miss, so every reference is resolved against the
 // published address the way a browser would, and must land on a published
-// file under /games/ or on one of the games.
+// file under /Games/ or on one of the games in its subfolders.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +17,7 @@ const { shotSources } = require('../js/gallery.js');
 
 const html = read('index.html');
 const site = new URL(SITE);
-const demos = new Set(GAMES.map((g) => g.demo));
+const demos = new Set(GAMES.map((g) => g.url));
 const staged = read('.github/workflows/pages.yml').match(/cp -r ([^\n]+) _site\//)[1].trim().split(/\s+/);
 
 // Where a reference ends up, as a file in the repository, or null when it
@@ -37,13 +37,13 @@ function assertPublished(url) {
   assert.ok(staged.some((p) => file === p || file.startsWith(`${p}/`)), `${file} is not published`);
 }
 
-test('every link, image and meta image on the page resolves inside /games/', () => {
+test('every link, image and meta image on the page resolves inside /Games/', () => {
   const refs = references(html);
   assert.ok(refs.length > 0);
   for (const { url } of refs) assertPublished(url);
 });
 
-test('every screenshot the gallery script loads resolves inside /games/', () => {
+test('every screenshot the gallery script loads resolves inside /Games/', () => {
   const shots = tags(html).filter((t) => t.attrs['data-shot']);
   assert.ok(shots.length > 0);
   for (const sizes of [[], ['360', '720']]) {

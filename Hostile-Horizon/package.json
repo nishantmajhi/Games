@@ -1,0 +1,28 @@
+{
+  "name": "hostile-horizon",
+  "private": true,
+  "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Side-scrolling aerial combat PWA built with Three.js",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "icons": "node scripts/gen-icons.mjs",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "overrides": {
+    "glob": "^15.0.0"
+  }
+}

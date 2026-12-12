@@ -1,5 +1,7 @@
 name: CI
 
+# Every suite in the repository: the games page and each of the three games.
+
 on:
   push:
   pull_request:
@@ -9,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  games-page:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -17,4 +19,69 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - run: node --test "tests/*.test.mjs"
+
+  hostile-horizon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Hostile-Horizon
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Hostile-Horizon/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          BASE_PATH: /Games/Hostile-Horizon/
+
+  tunnel-arcade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Tunnel-Arcade
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Tunnel-Arcade/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  torrondola:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: torrondola
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
       - run: node --test
+
+  torrondola-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: torrondola
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Browser checks
+        run: |
+          node tests/browser/run.mjs | tee browser.log
+          ! grep -q '^SKIP' browser.log

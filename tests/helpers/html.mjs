@@ -8,10 +8,10 @@ import path from 'node:path';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 // The author's GitHub Pages domain, and this showcase's address on it: the
-// project site of the `games` repository, so everything it serves sits under
-// /games/.
+// project site of the `Games` repository, so everything it serves sits under
+// /Games/, the three games included.
 export const ORIGIN = 'https://nishantmajhi.github.io/';
-export const SITE = `${ORIGIN}games/`;
+export const SITE = `${ORIGIN}Games/`;
 
 export function read(file) {
   return readFileSync(path.join(ROOT, file), 'utf8');
@@ -72,7 +72,7 @@ export function references(html) {
   return out;
 }
 
-// A site URL such as https://nishantmajhi.github.io/games/assets/x.png
+// A site URL such as https://nishantmajhi.github.io/Games/assets/x.png
 // or a relative one such as assets/x.png, as a path inside the repository.
 // Returns null for anything that is not part of this site.
 export function localPath(url) {

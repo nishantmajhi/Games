@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Torrondola</title>
+  <meta name="description" content="La torretta che dondola: drop blocks from a swinging crane and stack the tallest tower you can.">
+  <link rel="canonical" href="https://nishantmajhi.github.io/Games/torrondola/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Torrondola">
+  <meta property="og:title" content="Torrondola">
+  <meta property="og:description" content="La torretta che dondola: drop blocks from a swinging crane and stack the tallest tower you can.">
+  <meta property="og:url" content="https://nishantmajhi.github.io/Games/torrondola/">
+  <meta property="og:image" content="https://nishantmajhi.github.io/Games/torrondola/icons/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Torrondola icon: a palazzo floor swinging on a crane rope above a two-floor tower">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Torrondola">
+  <meta name="twitter:description" content="La torretta che dondola: drop blocks from a swinging crane and stack the tallest tower you can.">
+  <meta name="twitter:image" content="https://nishantmajhi.github.io/Games/torrondola/icons/icon-512.png">
+  <meta name="theme-color" content="#1a1028">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Torrondola">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #1a1028;
+      touch-action: none;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    canvas {
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    noscript {
+      display: block;
+      padding: 2rem;
+      color: #fff4dc;
+      font: 16px/1.4 monospace;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="screen" aria-label="Torrondola game"></canvas>
+  <noscript>Torrondola needs JavaScript to run.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

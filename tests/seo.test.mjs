@@ -18,7 +18,7 @@ test('the page has a language, a title and a description of sensible length', ()
 });
 
 test('canonical and og:url are the showcase\'s project-site address', () => {
-  assert.equal(SITE, 'https://nishantmajhi.github.io/games/');
+  assert.equal(SITE, 'https://nishantmajhi.github.io/Games/');
   const canonical = all.find((t) => t.name === 'link' && t.attrs.rel === 'canonical');
   assert.equal(canonical.attrs.href, SITE);
   assert.equal(meta(html, 'og:url'), SITE);
@@ -46,7 +46,7 @@ test('overscroll bounce is off on the scrolling root', () => {
   assert.match(rule[1], /overscroll-behavior:\s*none/);
 });
 
-// The showcase is a project site under /games/, so crawlers never read this
+// The showcase is a project site under /Games/, so crawlers never read this
 // robots.txt: only the domain root's is read, and that one lives in the
 // nishantmajhi.github.io repository, which disallows /secret-prompts/ and
 // names this sitemap. The file is kept, harmless, blocking nothing.
@@ -58,16 +58,15 @@ test('robots.txt blocks nothing and names the sitemap', () => {
   assert.ok(lines.includes(`Sitemap: ${SITE}sitemap.xml`));
 });
 
-// A sitemap may list only URLs under the path it is served from, so
-// /games/sitemap.xml cannot list the games' own /Hostile-Horizon/ and so on.
-// Each game has its own sitemap, which the root robots.txt names.
-test('sitemap.xml lists the showcase, and nothing outside /games/', () => {
+// A sitemap may list only URLs under the path it is served from. The games
+// are served under /Games/ too, so this one sitemap lists the page and all three.
+test('sitemap.xml lists the showcase and its three games, and nothing outside /Games/', () => {
   const xml = read('sitemap.xml');
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   assert.match(xml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.equal(xml.match(/<url>/g).length, locs.length, 'one <loc> per <url>');
-  assert.deepEqual(locs, [SITE]);
+  assert.deepEqual(locs, [SITE, ...GAMES.map((g) => g.url)]);
 });
 
 test('every Pages and GitHub URL in the site, README and workflow is on the nishantmajhi account', () => {
