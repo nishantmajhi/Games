@@ -80,9 +80,10 @@ saved as records), and `?debug` exposes the running game as `window.game`.
 
 ### Deploying
 
-`.github/workflows/pages.yml` runs the tests and the build for every pull request
-and every push to `main`, and on pushes to `main` publishes `dist/` to GitHub
-Pages at the address above. It needs **Settings > Pages > Source: GitHub Actions** set once.
+The game is a folder of the Games repository. Its CI (`../.github/workflows/ci.yml`)
+runs the tests and the build on every push and pull request, and its Pages
+workflow (`../.github/workflows/pages.yml`) publishes `dist/` at the address above
+on every push to `main`.
 
 ## How it works
 

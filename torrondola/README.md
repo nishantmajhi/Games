@@ -8,7 +8,7 @@ Nonna watches from the corner and has opinions about every drop.
 
 The name blends *torre* (tower) and *dondola* (it swings); *-ola* is also an Italian diminutive.
 
-**Play it:** <https://nishantmajhi.github.io/Games/torrondola/>, once the repository is pushed and GitHub Pages is switched on (see [Deploying](#deploying-github-pages)).
+**Play it:** <https://nishantmajhi.github.io/Games/torrondola/> (see [Deploying](#deploying-github-pages)).
 
 ## How to play
 
@@ -105,11 +105,11 @@ The game's modules are written for the browser. `tests/helpers.mjs` gives Node a
 
 `tests/browser/run.mjs` serves the game on loopback and drives it in headless Chrome over the DevTools protocol: it boots without errors, takes taps and keys, pauses, ends a run, keeps the mute setting, installs the service worker, opens and plays with the server stopped, and picks up a deploy. It prints `SKIP` and exits 0 when it finds no browser (set `CHROME=<path>` to point it at one), which is why it is a separate command.
 
-`.github/workflows/ci.yml` runs both on every push.
+The Games repository's `../.github/workflows/ci.yml` runs both on every push.
 
 ## Deploying (GitHub Pages)
 
-`.github/workflows/pages.yml` runs the tests, copies the files the page serves (`index.html`, `manifest.webmanifest`, `sw.js`, `robots.txt`, `sitemap.xml`, `src/` and `icons/`) into `_site/`, and publishes that on every push to `main`. Switch it on once under **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The game is a folder of the Games repository. Its Pages workflow (`../.github/workflows/pages.yml`) runs the tests, copies the files the page serves (`index.html`, `manifest.webmanifest`, `sw.js`, `robots.txt`, `sitemap.xml`, `src/` and `icons/`) into `_site/torrondola/`, and publishes that on every push to `main`.
 
 Every path in the game is relative, so it works under a project site such as `https://<user>.github.io/torrondola/`. The canonical URL, the Open Graph and Twitter tags, `robots.txt` and `sitemap.xml` name `https://nishantmajhi.github.io/Games/torrondola/`; change them together if it is published anywhere else.
 
