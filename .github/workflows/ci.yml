@@ -83,5 +83,6 @@ jobs:
           node-version: 24
       - name: Browser checks
         run: |
+          set -o pipefail
           node tests/browser/run.mjs | tee browser.log
           ! grep -q '^SKIP' browser.log
