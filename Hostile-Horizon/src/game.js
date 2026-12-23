@@ -8,6 +8,7 @@ import { Player } from './player.js';
 import { Enemy, BOSS_NAMES } from './enemies.js';
 import { Director, missionInfo, difficulty } from './director.js';
 import { createPickup, createPlaneModel } from './models.js';
+import { Shake } from './shake.js';
 import { recordSortie, accuracy } from './progress.js';
 import { getPlane, planeStats } from './planes.js';
 
@@ -97,7 +98,7 @@ export class Game {
     this.halfW = 40;
     this.halfH = VIEW_HALF_H;
     this.camDist = 60;
-    this.shakeAmt = 0;
+    this.camShake = new Shake();
     this.hintsShown = new Set();
     this.boss = null;
     this.diff = difficulty(1);
@@ -280,6 +281,7 @@ export class Game {
     this.weapons.clear();
     this.hazards.reset(null);
     this.fx.clear();
+    this.camShake.reset();
     this.ui.setBoss(null);
   }
 
@@ -470,7 +472,7 @@ export class Game {
   }
 
   shake(a) {
-    this.shakeAmt = Math.min(2.5, this.shakeAmt + a);
+    this.camShake.add(a);
   }
 
   // ------------------------------------------------------------ loop
@@ -492,6 +494,8 @@ export class Game {
     } else if (this.state === 'menu' || this.state === 'ended') {
       this.updateMenu(dt);
     }
+    const flying = (this.state === 'playing' || this.state === 'victory') && this.player.alive && !this.ui.blocking;
+    this.audio.setEngine(flying ? Math.min(1, Math.max(0.3, 0.5 + this.player.vxRel * 0.015)) : 0);
     this.renderer.render(this.scene, this.camera);
     this.input.endFrame();
   }
@@ -607,9 +611,8 @@ export class Game {
   }
 
   _updateCamera(dt) {
-    this.shakeAmt = Math.max(0, this.shakeAmt - dt * 3);
-    const s = this.shakeAmt * this.shakeAmt;
-    this.camera.position.set(this.camX + rand(-1, 1) * s, rand(-1, 1) * s, this.camDist);
+    this.camShake.update(dt);
+    this.camera.position.set(this.camX + this.camShake.x, this.camShake.y, this.camDist);
     this.world.update(dt, this.camX, this.camDist, this.halfWidthAt, this.halfW, this.halfH);
     this.ui.updatePopups(this, dt);
   }

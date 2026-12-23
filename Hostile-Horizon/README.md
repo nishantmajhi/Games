@@ -150,12 +150,16 @@ those are what the tests cover:
 | `combat.js` | hit tests, missile target choice, tracer clipping at the screen edge, blast falloff, torpedo aim |
 | `ballistics.js` | bomb flight physics shared by player and enemy bombs, and the bosses' bomb aiming |
 | `maps.js` | the eight theatres |
+| `shake.js` | how far explosions may move the camera: a hard limit, smooth motion, and fading during long barrages |
+| `synth.js` | the sound library: every effect and instrument, rendered to samples |
+| `score.js` | the orchestral soundtrack and the win and lose phrases, as data |
 | `noise.js` | hashed value noise and the seeded random generator used for terrain |
 
 The rest draws and plays: `world.js` (sky, chunked procedural terrain, sea,
 lava, lightning, searchlights), `weather.js`, `models.js` (procedural low-poly
-models), `fx.js` (particle effects), `audio.js` (Web Audio effects and a music
-sequencer), `input.js`, `player.js`, `enemies.js` (enemy and boss behaviour),
+models), `fx.js` (particle effects), `audio.js` (plays the
+samples and the score through Web Audio; `synth-worker.js` renders them in the
+background), `input.js`, `player.js`, `enemies.js` (enemy and boss behaviour),
 `weapons.js` and `hazards.js`.
 
 ## License
